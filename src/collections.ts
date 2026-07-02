@@ -202,6 +202,7 @@ function parsePostmanItem(item: Record<string, unknown>, suffix: string, _n: num
   const form: FormState = {
     method, url: baseUrl, headers, queryParams, body, contentType,
     authType, bearerToken, basicUser, basicPass, apiKeyName, apiKeyValue, apiKeyLocation,
+    multipartFields: [], urlEncodeFields: [],
     options: {
       followRedirects: false, verbose: false, silent: false, insecure: false,
       timeout: '', maxRedirs: '', outputFile: '', userAgent: '', compressed: false, includeHeaders: false,

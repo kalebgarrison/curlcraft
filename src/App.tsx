@@ -25,7 +25,7 @@ import { readCollections, writeCollections } from './collections'
 import { DebugPanel } from './DebugPanel'
 import { Base64Modal, type Base64ModalMode } from './Base64Modal'
 import { MultipartBuilder, UrlEncodeBuilder } from './StructuredBodyBuilder'
-import type { MultipartField, UrlEncodeField } from './types'
+
 import { WebhookPanel } from './WebhookPanel'
 import { envToRecord, resolveForm, hasUnresolved, collectUnresolved } from './interpolate'
 
@@ -70,10 +70,6 @@ const DEFAULT_FORM: FormState = {
   multipartFields: [], urlEncodeFields: [],
 }
 
-const newMultipartField = (): MultipartField => ({
-  id: nextId++, name: '', type: 'text', value: '', filename: '', mimeType: '',
-})
-const newUrlEncodeField = (): UrlEncodeField => ({ id: nextId++, key: '', value: '' })
 
 // ── URL validation ────────────────────────────────────────────────────────────
 function isValidUrl(s: string) {
@@ -1063,7 +1059,6 @@ export default function App() {
 
   const loadForm = (f: FormState) => {
     setForm({
-      multipartFields: [], urlEncodeFields: [],
       ...f,
       headers: f.headers.map(h => ({ ...h, id: nextId++ })),
       queryParams: f.queryParams.map(p => ({ ...p, id: nextId++ })),

@@ -548,7 +548,7 @@ function rulesCurlFlag(flagName: string): RuleResult {
   return { primary, issues, fix: null, steps }
 }
 
-function rulesServerError(errorText: string): RuleResult {
+function rulesServerError(_errorText: string): RuleResult {
   const steps = [
     'Add `-v` to see the full response headers and body for more details',
     'Retry the request — 5xx errors are often transient (retry after a delay)',
@@ -559,7 +559,7 @@ function rulesServerError(errorText: string): RuleResult {
   return { primary, issues: [], fix: null, steps }
 }
 
-function rulesUnknown(errorText: string): RuleResult {
+function rulesUnknown(_errorText: string): RuleResult {
   const steps = [
     'Add `-v` to see the full request and response: curl -v ...',
     'Add `-i` to include response headers in the output',
@@ -582,7 +582,7 @@ export function analyzeDebug(curlText: string, errorText: string): AnalysisResul
         method: 'GET', url: '', headers: [], queryParams: [], body: '',
         contentType: 'application/json', authType: 'none', bearerToken: '',
         basicUser: '', basicPass: '', apiKeyName: '', apiKeyValue: '',
-        apiKeyLocation: 'header',
+        apiKeyLocation: 'header', multipartFields: [], urlEncodeFields: [],
         options: { followRedirects: false, verbose: false, silent: false, insecure: false, timeout: '', maxRedirs: '', outputFile: '', userAgent: '', compressed: false, includeHeaders: false },
         ...partialForm,
       }
