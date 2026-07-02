@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Enable .dark class-based dark mode */
+@variant dark (&:where(.dark, .dark *));
+
+* { box-sizing: border-box; }
+
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; }
+
+/* ── highlight.js token colors ───────────────────────────────────────────── */
+
+/* Reset hljs base so our theming controls the background */
+.hljs { background: transparent !important; color: inherit; padding: 0; }
+
+/* Light mode tokens */
+.hljs-built_in  { color: #7c3aed; font-weight: 600; }
+.hljs-string    { color: #047857; }
+.hljs-comment   { color: #9ca3af; font-style: italic; }
+.hljs-keyword   { color: #1d4ed8; }
+.hljs-number    { color: #b45309; }
+.hljs-operator,
+.hljs-punctuation { color: #6b7280; }
+.hljs-variable  { color: #be185d; }
+.hljs-params    { color: #1d4ed8; }
+.hljs-literal   { color: #b45309; }
+
+/* Dark mode tokens */
+.dark .hljs-built_in  { color: #c084fc; font-weight: 600; }
+.dark .hljs-string    { color: #86efac; }
+.dark .hljs-comment   { color: #4b5563; font-style: italic; }
+.dark .hljs-keyword   { color: #67e8f9; }
+.dark .hljs-number    { color: #fb923c; }
+.dark .hljs-operator,
+.dark .hljs-punctuation { color: #64748b; }
+.dark .hljs-variable  { color: #f9a8d4; }
+.dark .hljs-params    { color: #67e8f9; }
+.dark .hljs-literal   { color: #fb923c; }
